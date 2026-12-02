@@ -857,3 +857,24 @@ button.s3d-mark.off{opacity:.55;border-style:dashed}
 .flatvid{width:100%;background:#05080c;border-bottom:1px solid var(--line)}
 .flatvid .screen{position:relative;width:100%;aspect-ratio:1280/672;overflow:hidden}
 .flatvid video{display:block;width:100%;height:100%;object-fit:contain}
+/* v6 · engine band, mesh + APEX films */
+.engband{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1116}
+.engpic{position:relative;display:flex;align-items:center;justify-content:center;padding:28px 24px 34px;min-height:380px;background:radial-gradient(70% 62% at 50% 46%,#f4f5f6 0%,#d5d9de 38%,#8d949c 72%,#3a4047 100%)}
+.engpic::after{content:"";position:absolute;left:18%;right:18%;bottom:26px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));filter:blur(4px)}
+.engpic img{position:relative;z-index:1;display:block;width:auto;max-width:100%;height:auto;max-height:440px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.engband:hover .engpic img{transform:scale(1.04)}
+.engtxt{padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.engtxt h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.1;margin:0}
+.vpts{list-style:none;margin:6px 0 0;padding:0}
+.vpts li{position:relative;padding:9px 0 9px 20px;border-top:1px solid var(--line);color:rgba(242,242,239,.86)}
+.vpts li::before{content:"";position:absolute;left:0;top:1.05em;width:8px;height:2px;background:var(--camel)}
+.meshsec{padding-bottom:72px}
+.meshsec .head{margin-bottom:26px}
+.vpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1116;display:flex;flex-direction:column}
+.vbox{position:relative;width:100%;background:#05080c}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.vtxt{padding:20px 24px 24px}
+.vtxt h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:0 0 4px}
+@media(max-width:860px){.engband,.vpair{grid-template-columns:minmax(0,1fr)}.engpic{min-height:280px}.engtxt{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.engband:hover .engpic img{transform:none}}
