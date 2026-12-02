@@ -269,3 +269,15 @@
     }
   });
 })();
+
+/* v6: picture that moves with the scroll */
+(function(){
+  var els=document.querySelectorAll('[data-alive]'); if(!els.length) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var tick=false;
+  function run(){ tick=false; var vh=window.innerHeight||1;
+    for(var i=0;i<els.length;i++){ var r=els[i].getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50) continue;
+      var p=(vh-r.top)/(vh+r.height); p=p<0?0:p>1?1:p; els[i].style.setProperty('--p',p.toFixed(4)); } }
+  function on(){ if(!tick){ tick=true; requestAnimationFrame(run); } }
+  window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on); run();
+})();
