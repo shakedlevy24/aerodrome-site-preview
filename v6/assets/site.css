@@ -883,3 +883,9 @@ button.s3d-mark.off{opacity:.55;border-style:dashed}
 .engpic{min-height:460px}
 .engpic img{max-height:520px}
 @media(max-width:860px){.engpic{min-height:340px}.engpic img{max-height:400px}}
+/* v6 · engine shown as a workshop photo */
+.engpic.photo{padding:0;min-height:0;background:#0d1116;overflow:hidden}
+.engpic.photo::after{display:none}
+.engpic.photo img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 45%;filter:none;aspect-ratio:1026/980}
+.engband:has(.photo){grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+@media(max-width:860px){.engband:has(.photo){grid-template-columns:minmax(0,1fr)}}
