@@ -878,3 +878,8 @@ button.s3d-mark.off{opacity:.55;border-style:dashed}
 .vtxt h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin:0 0 4px}
 @media(max-width:860px){.engband,.vpair{grid-template-columns:minmax(0,1fr)}.engpic{min-height:280px}.engtxt{padding:26px 22px}}
 @media(prefers-reduced-motion:reduce){.engband:hover .engpic img{transform:none}}
+/* v6 · TAP-X picture edge to edge; portrait engine picture */
+.bleed .picband{border-radius:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:clamp(300px,50vw,760px)}
+.engpic{min-height:460px}
+.engpic img{max-height:520px}
+@media(max-width:860px){.engpic{min-height:340px}.engpic img{max-height:400px}}
